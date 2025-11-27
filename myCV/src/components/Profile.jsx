@@ -1,12 +1,28 @@
-export default function Profile({ data }) {
+export default function Profile({ profile }) {
     return (
-        <section className="p-6 bg-white/10 backdrop-blur-md rounded-2xl shadow-lg border border-white/20">
-            <div className="flex flex-col items-center text-center gap-4">
-                <img src={data.photo_url} alt={data.name} className="w-32 h-32 rounded-full ring-4 ring-purple-400 shadow-md" />
-                <h1 className="text-3xl font-bold text-purple-200">{data.name}</h1>
-                <p className="text-purple-300 text-lg">{data.major}</p>
-                <p className="text-purple-400">NIM: {data.nim}</p>
+        <section className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-xl">
+            <div className="flex items-center gap-8">
+                <img
+                    src={profile.photo_url}
+                    className="w-28 h-28 rounded-full border-4 border-purple-300 shadow-lg"
+                />
+
+        <div>
+            <h2 className="text-3xl font-bold">{profile.full_name}</h2>
+            <p className="text-purple-200">{profile.headline}</p>
+
+            <p className="mt-3 text-white/80">
+                {profile.short_bio}
+            </p>
+
+            <div className="mt-4 text-sm text-purple-200 space-y-1">
+                <p>NIM: {profile.nim}</p>
+                <p>Prodi: {profile.prodi}</p>
+                <p>Angkatan: {profile.angkatan}</p>
+                <p>Lokasi: {profile.location}</p>
             </div>
-        </section>
+        </div>
+    </div>
+    </section>
 );
 }
