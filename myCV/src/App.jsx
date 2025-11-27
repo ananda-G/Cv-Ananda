@@ -3,10 +3,11 @@ import data from "./dataMahasiswa.json";
 
 import Navbar from "./components/Navbar";
 import Profile from "./components/Profile";
-import { Skills } from "./components/Skills";
-import { Experiences } from "./components/Experiences";
-import { GameStats } from "./components/GameStats";
-import { Footer } from "./components/Footer";
+import Skills from "./components/Skills";
+import Experiences from "./components/Experiences";
+import GameStats from "./components/GameStats";
+import Footer from "./components/Footer";
+
 
 function App() {
   return (
