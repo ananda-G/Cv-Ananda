@@ -1,29 +1,47 @@
 export default function Skills({ skills }) {
     return (
-        <section>
-            <h2 className="text-2xl font-bold mb-4">⚡ Skills</h2>
+        <section className="mt-10">
+            <h2 className="text-xl font-semibold mb-4">Skills & Expertise</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.map((skill) => (
-                <div
-                    key={skill.id}
-                    className="bg-white/10 p-6 rounded-xl backdrop-blur-md shadow-lg hover:bg-white/20 transition"
-            >
-                    <img src={skill.icon_url} className="w-12 h-12 mb-3" />
+            <div className="grid md:grid-cols-2 gap-4">
+                {skills.map((skill) => (
+                    <div
+                        key={skill.id}
+                        className="bg-white rounded-xl border p-5 shadow-sm flex flex-col gap-2"
+                    >
+                        <div className="flex items-center gap-3">
+                            <img
+                                src={skill.icon_url}
+                                className="w-10 h-10 rounded"
+                            />
 
-                    <h3 className="text-xl font-bold">{skill.name}</h3>
-                    <p className="text-purple-200 text-sm">{skill.category}</p>
+                            <div>
+                                <h3 className="font-semibold text-lg flex items-center gap-2">
+                                    {skill.name}
+                                    {skill.is_main && (
+                                        <span className="bg-blue-600 text-white px-2 py-0.5 text-xs rounded-full">
+                                            Main
+                                        </span>
+                                    )}
+                                </h3>
 
-                    <p className="mt-2 text-white/80 text-sm">
-                        Level: {skill.level}
-                    </p>
+                                <p className="text-gray-500 text-sm">
+                                    {skill.years_of_experience} years experience
+                                </p>
+                            </div>
+                        </div>
 
-                    <p className="text-white/70 text-sm">
-                        Pengalaman: {skill.years_of_experience} tahun
-                    </p>
-                </div>
-            ))}
-        </div>
-    </section>
-);
+                        <p className="text-sm text-gray-600">{skill.level}</p>
+
+                        <div className="w-full bg-gray-200 h-2 rounded-full">
+                            <div
+                                className="h-2 rounded-full bg-blue-500"
+                                style={{ width: `${skill.level_percent}%` }}
+                            ></div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
 }

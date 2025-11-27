@@ -1,44 +1,55 @@
 export default function Experiences({ experiences }) {
     return (
-        <section>
-        <h2 className="text-2xl font-bold mb-4">🎯 Experiences</h2>
+        <section className="mt-10">
+            <h2 className="text-xl font-semibold mb-4">Experience</h2>
 
-        <div className="space-y-6">
-            {experiences.map((exp) => (
-        <div
-            key={exp.id}
-            className="bg-white/10 p-6 rounded-xl shadow-lg backdrop-blur-md hover:bg-white/20 transition"
-        >
-            <div className="flex gap-4 items-start">
-                <img src={exp.image_url} className="w-14 h-14" />
+            <div className="flex flex-col gap-4">
+                {experiences.map((exp) => (
+                    <div
+                        key={exp.id}
+                        className="bg-white p-6 rounded-xl border shadow-sm flex gap-4"
+                    >
+                        <div className="min-w-[40px]">
+                            <img src={exp.image_url} className="w-10 h-10" />
+                        </div>
 
-            <div>
-                <h3 className="text-xl font-bold">{exp.title}</h3>
-                    <p className="text-purple-200">{exp.organization}</p>
+                        <div className="flex-1">
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h3 className="font-semibold text-lg">{exp.title}</h3>
+                                    <p className="text-gray-600">{exp.organization}</p>
 
-                <p className="text-sm mt-1 text-white/70">
-                    {exp.start_date} — {exp.is_current ? "Sekarang" : exp.end_date}
-                </p>
+                                    <p className="text-sm text-gray-500 mt-1">
+                                        {exp.start_date} —{" "}
+                                        {exp.is_current ? "Present" : exp.end_date}
+                                    </p>
+                                </div>
 
-                <p className="mt-3 text-white/80">{exp.description}</p>
+                                {exp.type && (
+                                    <span className="px-3 py-1 text-xs rounded-full bg-blue-100 text-blue-600 capitalize">
+                                        {exp.type}
+                                    </span>
+                                )}
+                            </div>
 
-                {exp.technologies && (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                    {exp.technologies.map((tech, i) => (
-                        <span
-                            key={i}
-                            className="px-3 py-1 text-xs bg-purple-500/40 rounded-full"
-                        >
-                        {tech}
-                    </span>
-                    ))}
-                </div>
-                )}
+                            <p className="text-gray-700 mt-3">{exp.description}</p>
+
+                            {exp.technologies && (
+                                <div className="flex flex-wrap gap-2 mt-3">
+                                    {exp.technologies.map((tech, i) => (
+                                        <span
+                                            key={i}
+                                            className="px-3 py-1 bg-gray-200 text-gray-700 text-xs rounded-full"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                ))}
             </div>
-            </div>
-        </div>
-        ))}
-    </div>
-    </section>
-);
+        </section>
+    );
 }
