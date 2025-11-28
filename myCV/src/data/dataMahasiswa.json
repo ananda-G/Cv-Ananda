@@ -1,13 +1,12 @@
 {
   "id": 12,
   "slug": "ananda-gilang-200230267",
-
   "profile": {
     "full_name": "Ananda Gilang",
     "nim": "200230267",
     "prodi": "Teknik Informatika",
     "angkatan": "2023",
-    "photo_url": "https://cdn-icons-png.flaticon.com/512/788/788389.png",
+    "photo_url": "/gambarku.jpg",
     "headline": "Fullstack Web Developer | React & Django Enthusiast",
     "short_bio": "Mahasiswa UMS dengan minat pada pengembangan game dan animasi.",
     "location": "Surakarta, Jawa Tengah",
@@ -21,8 +20,7 @@
       "category": "animation",
       "level": "advanced",
       "is_main": true,
-      "years_of_experience": 2,
-      "icon_url": "https://cdn-icons-png.flaticon.com/512/788/788389.png"
+      "technologies": ["Blender", "Rigging", "Weight Paint"]
     },
     {
       "id": 2,
@@ -30,8 +28,7 @@
       "category": "game-development",
       "level": "intermediate",
       "is_main": true,
-      "years_of_experience": 1,
-      "icon_url": "https://cdn-icons-png.flaticon.com/512/1686/1686815.png"
+      "technologies": ["Blender", "Low Poly Modeling"]
     },
     {
       "id": 3,
@@ -39,7 +36,7 @@
       "category": "graphics",
       "level": "intermediate",
       "is_main": false,
-      "icon_url": "https://cdn-icons-png.flaticon.com/512/3208/3208759.png"
+      "technologies": ["Substance Painter", "UV Editing", "Texture Baking"]
     }
   ],
 
@@ -65,6 +62,7 @@
       "end_date": "2023-12-31",
       "is_current": false,
       "description": "Memimpin tim untuk membuat desain karakter, modeling 3D, dan konsep visual untuk proyek game komunitas.",
+      "technologies": ["Blender", "Concept Art"],
       "image_url": "https://cdn-icons-png.flaticon.com/512/995/995009.png"
     },
     {
