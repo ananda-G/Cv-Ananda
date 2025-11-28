@@ -1,7 +1,8 @@
 import Profile from './components/Profile';
 import Skills from './components/Skills';
 import Experiences from './components/Experiences';
-import studentData from './dataMahasiswa.json';
+import studentData from "./data/dataMahasiswa.json";
+
 
 function App() {
   return (
