@@ -1,79 +1,50 @@
-import { User, Code, Calendar, MapPin, ExternalLink } from 'lucide-react';
+// components/Profile.jsx
 
-const Profile = ({ profile }) => {
+function Profile({ profile }) {
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8 mb-6">
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-        {/* Profile Photo */}
-        <div className="relative">
-          <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 p-1">
-            <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-              {profile.photo_url ? (
-                <img 
-                  src={profile.photo_url} 
-                  alt={profile.full_name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'block';
-                  }}
-                />
-              ) : null}
-              <User className="w-20 h-20 text-gray-400" style={{ display: profile.photo_url ? 'none' : 'block' }} />
-            </div>
-          </div>
+    <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 rounded-lg shadow-2xl p-8 mb-8 border-2 border-cyan-500 relative overflow-hidden">
+      {/* Glowing corners effect */}
+      <div className="absolute top-0 left-0 w-20 h-20 bg-cyan-500 opacity-20 blur-2xl"></div>
+      <div className="absolute bottom-0 right-0 w-20 h-20 bg-purple-500 opacity-20 blur-2xl"></div>
+      
+      <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
+        <div className="relative group">
+          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
+          <img
+            src={profile.photo_url}
+            alt={profile.full_name}
+            className="relative w-32 h-32 rounded-full object-cover border-4 border-slate-800"
+            onError={(e) => {
+              e.target.src = "https://via.placeholder.com/150?text=No+Image";
+            }}
+          />
         </div>
         
-        {/* Profile Info */}
         <div className="flex-1 text-center md:text-left">
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">
             {profile.full_name}
-          </h1>
-          <p className="text-lg text-blue-600 font-medium mb-3">
-            {profile.headline}
-          </p>
+          </h2>
+          <p className="text-cyan-300 font-semibold text-lg mb-1">{profile.headline}</p>
+          <p className="text-gray-300 mb-3">{profile.short_bio}</p>
           
-          {/* Info Pills */}
-          <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-4 text-sm text-gray-600">
-            <div className="flex items-center gap-1">
-              <User className="w-4 h-4" />
-              <span>{profile.nim}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Code className="w-4 h-4" />
-              <span>{profile.prodi}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Calendar className="w-4 h-4" />
-              <span>Angkatan {profile.angkatan}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <MapPin className="w-4 h-4" />
-              <span>{profile.location}</span>
-            </div>
+          <div className="flex flex-wrap gap-4 justify-center md:justify-start text-sm">
+            <span className="bg-slate-800 text-cyan-400 px-4 py-2 rounded-full border border-cyan-500/30">
+              📚 {profile.nim}
+            </span>
+            <span className="bg-slate-800 text-purple-400 px-4 py-2 rounded-full border border-purple-500/30">
+              🎓 {profile.prodi}
+            </span>
+            <span className="bg-slate-800 text-pink-400 px-4 py-2 rounded-full border border-pink-500/30">
+              📅 {profile.angkatan}
+            </span>
+            <span className="bg-slate-800 text-green-400 px-4 py-2 rounded-full border border-green-500/30">
+              📍 {profile.location}
+            </span>
           </div>
-          
-          {/* Bio */}
-          <p className="text-gray-700 mb-4">
-            {profile.short_bio}
-          </p>
-          
-          {/* Portfolio Button */}
-          {profile.portfolio_url && (
-            <a 
-              href={profile.portfolio_url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300"
-            >
-              <ExternalLink className="w-4 h-4" />
-              Visit Portfolio
-            </a>
-          )}
         </div>
       </div>
     </div>
   );
-};
+}
 
 export default Profile;
