@@ -1,39 +1,39 @@
-import "./App.css";
-import data from "./dataMahasiswa.json";
-
-import Navbar from "./components/Navbar";
-import Profile from "./components/Profile";
-import Skills from "./components/Skills";
-import Experiences from "./components/Experiences";
-import GameStats from "./components/GameStats";
-import Footer from "./components/Footer";
-
+import Profile from './components/Profile';
+import Skills from './components/Skills';
+import Experiences from './components/Experiences';
+import studentData from './dataMahasiswa.json';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-700 via-purple-800 to-purple-900 text-white">
-
-      {/* Navbar */}
-      <Navbar />
-
-      {/* Container utama */}
-      <div className="max-w-5xl mx-auto px-4 py-10 space-y-10">
-
-        {/* Profile */}
-        <Profile profile={data.profile} />
-
-        {/* Skills */}
-        <Skills skills={data.skills} />
-
-        {/* Game Stats */}
-        <GameStats statistics={data.statistics} />
-
-        {/* Experiences */}
-        <Experiences experiences={data.experiences} />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      <div className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Header */}
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl font-bold text-gray-800 mb-2">
+            Student CV
+          </h1>
+          <p className="text-gray-600">
+            Web Programming with Framework - Assignment 1
+          </p>
+        </div>
+        
+        {/* Main Content */}
+        <Profile profile={studentData.profile} />
+        <Skills skills={studentData.skills} />
+        <Experiences experiences={studentData.experiences} />
+        
+        {/* Footer */}
+        <footer className="text-center py-6 text-gray-600">
+          <p className="mb-2">
+            Profile Completion: <span className="font-semibold text-blue-600">
+              {studentData.statistics.profile_complete_percent}%
+            </span>
+          </p>
+          <p className="text-sm">
+            © 2025 {studentData.profile.full_name}
+          </p>
+        </footer>
       </div>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }
